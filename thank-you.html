@@ -216,7 +216,7 @@
 
             <p class="eyebrow" id="eyebrow">Application received</p>
             <h1 id="title">Thank you, <span>we've got it</span></h1>
-            <p class="lede" id="lede">Your application is on its way to our team. We'll review your details and get back to you by email or phone to talk through the course and time slot you chose.</p>
+            <p class="lede" id="lede">Thank you for submitting your application. Someone from Evening Tech School will get back to you.</p>
 
             <ol class="steps" aria-label="What happens next">
                 <li class="step">
@@ -291,16 +291,7 @@
         </button>
     </div>
 
-    <script>
-        /* Name the track or slot the person applied for */
-        (function () {
-            var q = new URLSearchParams(location.search);
-            var track = q.get('track'), lede = document.getElementById('lede');
-            var PICKS = { afternoon: 'the IT Support Career Ready Program, Sat & Sun 12-4pm', evening: 'the IT Support Career Ready Program, Sat & Sun 5-9pm', lab: 'the 1:1 Home Lab Setup, weekend mornings 8-11am' };
-            if (PICKS[track]) lede.textContent = 'Your application is on its way to our team. We\'ll review your details and get back to you by email or phone to talk through ' + PICKS[track] + '.';
-        })();
-    </script>
-
+    
     <script>
         /* WhatsApp enquiry widget */
         (function () {
