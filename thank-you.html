@@ -216,7 +216,7 @@
 
             <p class="eyebrow" id="eyebrow">Application received</p>
             <h1 id="title">Thank you, <span>we've got it</span></h1>
-            <p class="lede" id="lede">Your application is on its way to our team. We'll review your details and get back to you by email or phone to talk through the IT Support Job Ready Program and your chosen slot.</p>
+            <p class="lede" id="lede">Your application is on its way to our team. We'll review your details and get back to you by email or phone to talk through the course and time slot you chose.</p>
 
             <ol class="steps" aria-label="What happens next">
                 <li class="step">
@@ -274,10 +274,8 @@
                     <input type="text" id="waName" placeholder="e.g. Ram" autocomplete="given-name" maxlength="60">
                 </div>
                 <div class="wa-options">
-                    <button type="button" class="wa-opt" data-course="the IT Support &amp; System Support Engineer track, weekend slot (Sat &amp; Sun, 5-8pm)"><span>IT Support &amp; System Support<small>Weekend slot &middot; Sat &amp; Sun, 5&ndash;8pm</small></span></button>
-                    <button type="button" class="wa-opt" data-course="the IT Support &amp; System Support Engineer track, weekday slot (Wed, Thu &amp; Fri, 6-8pm)"><span>IT Support &amp; System Support<small>Weekday slot &middot; Wed, Thu &amp; Fri, 6&ndash;8pm</small></span></button>
-                    <button type="button" class="wa-opt" data-course="the Cloud Engineer track (expression of interest)"><span>Cloud Engineer<small>Expression of interest</small></span></button>
-                    <button type="button" class="wa-opt" data-course="the DevOps track (expression of interest)"><span>DevOps<small>Expression of interest</small></span></button>
+                    <button type="button" class="wa-opt" data-course="the IT Support Career Ready Program (live)"><span>IT Support Career Ready Program<small>Live online &middot; Sat &amp; Sun</small></span></button>
+                    <button type="button" class="wa-opt" data-course="the 1:1 Home Lab Setup"><span>1:1 Home Lab Setup<small>Weekend mornings</small></span></button>
                     <button type="button" class="wa-opt" data-course=""><span>Something else<small>Fees, payment plans or a general question</small></span></button>
                 </div>
             </div>
@@ -297,20 +295,9 @@
         /* Name the track or slot the person applied for */
         (function () {
             var q = new URLSearchParams(location.search);
-            var type = q.get('type'), track = q.get('track');
-            var lede = document.getElementById('lede');
-            if (type !== 'eoi') {
-                var SLOTS = { weekend: 'weekend slot (Sat & Sun, 5-8pm)', weekday: 'weekday slot (Wed, Thu & Fri, 6-8pm)' };
-                if (SLOTS[track]) lede.textContent = 'Your application is on its way to our team. We\'ll review your details and get back to you by email or phone to talk through the IT Support Job Ready Program and the ' + SLOTS[track] + '.';
-                return;
-            }
-            var NAMES = { cloud: 'Cloud Engineer', devops: 'DevOps' };
-            var name = NAMES[track];
-            document.getElementById('eyebrow').textContent = name ? name + ' expression of interest received' : 'Expression of interest received';
-            lede.textContent = 'Your expression of interest and resume are on their way to our team. We\'ll review your current IT experience and contact you about the '
-                + (name ? name + ' track' : 'track you chose') + ' as places open.';
-            document.getElementById('step1').textContent = 'We read your resume to understand your current IT role and the move you want to make.';
-            document.getElementById('step3').textContent = name ? 'When the ' + name + ' track opens, we\'ll let you know and help you secure a place.' : 'When the track opens, we\'ll let you know and help you secure a place.';
+            var track = q.get('track'), lede = document.getElementById('lede');
+            var PICKS = { afternoon: 'the IT Support Career Ready Program, Sat & Sun 12-4pm', evening: 'the IT Support Career Ready Program, Sat & Sun 5-9pm', lab: 'the 1:1 Home Lab Setup, weekend mornings 8-11am' };
+            if (PICKS[track]) lede.textContent = 'Your application is on its way to our team. We\'ll review your details and get back to you by email or phone to talk through ' + PICKS[track] + '.';
         })();
     </script>
 
