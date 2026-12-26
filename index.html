@@ -58,7 +58,6 @@ summary{min-height:44px;padding-top:10px;padding-bottom:10px}
 @media(max-width:600px){nav{flex-wrap:wrap;justify-content:space-between;gap:0;padding:4px 4%;font-size:.85rem}nav a{margin:0;padding:0}section{scroll-margin-top:100px}}
 @media(max-width:360px){nav{font-size:.72rem}}
 .hp{position:absolute;left:-9999px;width:1px!important}
-#finder{text-align:center}.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.picks button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 14px;background:#fff;border:2px solid #e3e4ef;border-radius:16px;font:inherit;color:var(--i);cursor:pointer;transition:border-color .2s,transform .2s}.picks span{font-size:2rem}.picks small{opacity:.75}.picks button:hover{border-color:var(--a);transform:translateY(-3px)}.picks button[aria-pressed=true]{border-color:var(--a);background:#FFF4EB}#answer{margin-top:18px;background:var(--i);color:#fff;border-radius:14px;padding:16px}#answer a{color:var(--a);font-weight:700;margin-left:6px}@media(max-width:600px){.picks{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
     {
@@ -74,8 +73,7 @@ summary{min-height:44px;padding-top:10px;padding-bottom:10px}
     </script>
 </head><body>
 <nav><a class="brand" href="#top">&gt;_ Evening Tech School</a><a href="#courses">Courses</a><a href="#slots">Class times</a><a href="syllabus.html">Syllabus</a><a href="home-lab.html">Home Lab</a><a href="#apply">Apply</a></nav>
-<section class="hero" id="top"><h1>Get job ready for IT Support</h1><p>Hands-on training on weekends, one-to-one, or at your own pace.</p><a class="btn" href="#finder">Find my course</a></section>
-<section id="finder"><h2>Which one suits you?</h2><div class="picks" id="find"><button type="button" aria-pressed="false" data-r="live"><span aria-hidden="true">🎓</span><b>Live classes</b><small>Weekends, online, with a group</small></button><button type="button" aria-pressed="false" data-r="lab"><span aria-hidden="true">🛠️</span><b>One-to-one</b><small>Build your home lab with me</small></button><button type="button" aria-pressed="false" data-r="self"><span aria-hidden="true">⏱️</span><b>My own pace</b><small>Recorded lessons, any time</small></button></div><p id="answer" aria-live="polite" hidden></p></section>
+<section class="hero" id="top"><h1>Get job ready for IT Support</h1><p>Hands-on training on weekends, one-to-one, or at your own pace.</p><a class="btn" href="#courses">See courses</a></section>
 <section id="courses"><h2>Courses by Om Luitel</h2><div class="grid">
 <div class="card featured" id="live"><span class="tag">★ Featured</span><h3>IT Support Career Ready Program (live)</h3><p><b>Live classes · 100% online</b></p><p class="price">A$1,990</p><p>13 weekends, 104 hours, 15 practice tickets. A$250 deposit, then 4 payments of A$435.</p><a class="btn" href="#apply" data-pick="Live program">Reserve a place</a> <a href="syllabus.html" style="margin-left:10px">View syllabus</a></div>
 <div class="card" id="lab"><h3>1:1 Home Lab Setup</h3><p class="price">A$500</p><p>10 hours: Windows Server, Active Directory, Microsoft 365, hybrid identity, RMM, ticketing, backup. Domain and licences cost extra.</p><a class="btn" href="#apply" data-pick="1:1 Home Lab Setup">Book 1:1</a> <a href="home-lab.html" style="margin-left:10px">View syllabus</a></div>
@@ -101,7 +99,5 @@ const $=s=>document.querySelector(s),course=$('#course'),slot=$('#slot');
 function slots(v){const l=course.value==='Live program'?['Afternoon (12-4 PM)','Evening (5-9 PM)']:['Morning (8-11 AM)'];slot.innerHTML=l.map(x=>`<option>${x}</option>`).join('');if(v){const m=l.find(x=>x.startsWith(v));if(m)slot.value=m}}
 course.onchange=()=>slots();if(new URLSearchParams(location.search).get('course')==='lab')course.value='1:1 Home Lab Setup';slots();
 document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{course.value=b.dataset.pick;slots(b.dataset.slot)});
-const R={live:'The live program: weekend classes with guided labs.',lab:'1:1 Home Lab Setup: your own sessions on weekend mornings.',self:'The self-paced program, or start smaller with the Udemy course.'};
-document.querySelectorAll('#find button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#find button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#answer').hidden=false;$('#answer').innerHTML=R[b.dataset.r]+' <a href="#'+b.dataset.r+'">Show me</a>'});
 $('#form').onsubmit=()=>{const u=new URL('thank-you.html',location.href);u.searchParams.set('track',course.value!=='Live program'?'lab':slot.value.startsWith('Evening')?'evening':'afternoon');if(/^https?:$/.test(location.protocol))$('#nextUrl').value=u.href};
 </script></body></html>
