@@ -10,7 +10,16 @@
   }
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
+    var el = e.target.closest && e.target.closest('a[href], button, [role="button"], summary, input[type="submit"]');
+    if (!el) return;
+    // Every button and link click is counted as button_click, so nothing is missed.
+    send('button_click', {
+      link_text: label(el) || el.getAttribute('aria-label') || el.value || '',
+      link_url: el.href || '',
+      element: el.tagName.toLowerCase(),
+      page_path: location.pathname
+    });
+    var a = el.tagName === 'A' ? el : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
     var base = { link_text: label(a), link_url: a.href, page_path: location.pathname };
@@ -29,6 +38,8 @@
       send('book_call_click', base);
     } else if (href.indexOf('wa.me') !== -1) {
       send('whatsapp_click', base);
+    } else if (href.indexOf('syllabus') !== -1 || href.indexOf('home-lab') !== -1 || href.indexOf('#courses') !== -1) {
+      send('course_info_click', base);
     }
   }, true);
 
