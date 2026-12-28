@@ -1,8 +1,8 @@
 /* Evening Tech School: "you may want another page" banner, local class times. */
 (function () {
   var here = document.documentElement.getAttribute('data-region') || 'au';
-  var home = { au: '/', us: '/us/', jp: '/jp/' };
-  var name = { au: 'Australia', us: 'the United States', jp: 'Japan' };
+  var home = { au: '/', us: '/us/', jp: '/jp/', nz: '/nz/', ca: '/ca/' };
+  var name = { au: 'Australia', us: 'the United States', jp: 'Japan', nz: 'New Zealand', ca: 'Canada' };
   var file = location.pathname.split('/').pop();
   if (file === 'index.html') file = '';
 
@@ -10,6 +10,8 @@
   var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   var guess = zone === 'Asia/Tokyo' ? 'jp'
     : /^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Indiana\/.*)|Pacific\/Honolulu)$/.test(zone) ? 'us'
+    : /^Pacific\/(Auckland|Chatham)$/.test(zone) ? 'nz'
+    : /^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse)$/.test(zone) ? 'ca'
     : /^Australia\//.test(zone) ? 'au' : null;
   var chosen = null;
   try { chosen = localStorage.getItem('region'); } catch (e) {}
@@ -38,6 +40,8 @@
     return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(date.getTime() / 60000) * 60000;
   }
   var zones = here === 'us' ? [['Eastern', 'America/New_York'], ['Pacific', 'America/Los_Angeles']]
+    : here === 'ca' ? [['Toronto', 'America/Toronto'], ['Vancouver', 'America/Vancouver']]
+    : here === 'nz' ? [['New Zealand', 'Pacific/Auckland']]
     : here === 'jp' ? [['Japan', 'Asia/Tokyo']] : [];
   var sat = new Date();
   sat.setUTCDate(sat.getUTCDate() + ((6 - sat.getUTCDay() + 7) % 7 || 7));

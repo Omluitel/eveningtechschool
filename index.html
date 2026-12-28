@@ -98,6 +98,8 @@ details div{grid-template-columns:1fr}thead{display:none}tr{display:block;paddin
 <link rel="alternate" hreflang="en-AU" href="https://eveningtechschool.com/">
 <link rel="alternate" hreflang="en-US" href="https://eveningtechschool.com/us/">
 <link rel="alternate" hreflang="en-JP" href="https://eveningtechschool.com/jp/">
+<link rel="alternate" hreflang="en-NZ" href="https://eveningtechschool.com/nz/">
+<link rel="alternate" hreflang="en-CA" href="https://eveningtechschool.com/ca/">
 <link rel="alternate" hreflang="x-default" href="https://eveningtechschool.com/">
 <style>.region-bar{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 18px;background:#FFF1E5;color:#14183A;font-weight:700}.region-bar button{font:inherit;background:none;border:1px solid #14183A;border-radius:6px;padding:4px 12px;cursor:pointer}</style>
 </head>
@@ -124,7 +126,7 @@ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{course.value=
 $('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button'),err=$('#formError');
 const lab=course.value!=='Live program',eve=slot.value.startsWith('Evening');
 $('#choice').value=lab?'1:1 Home Lab Setup - Morning, 8-11 AM (A$500)':'IT Support Career Ready Program - '+(eve?'Evening, 5-9 PM':'Afternoon, 12-4 PM')+' (live online, A$1,990)';
-const data=new URLSearchParams(new FormData(f)),bot=data.get('_honey');data.delete('_honey');data.set('entry.1352814210',data.get('entry.1352814210')+' [via website]');btn.disabled=true;err.hidden=true;
+const data=new URLSearchParams(new FormData(f)),bot=data.get('_honey');data.delete('_honey');data.set('entry.1352814210',data.get('entry.1352814210')+' [via website, '+document.documentElement.dataset.region.toUpperCase()+' page, price shown: '+$(lab?'#lab .price':'#live .price').textContent+']');btn.disabled=true;err.hidden=true;
 try{if(!bot)await fetch(f.action,{method:'POST',mode:'no-cors',body:data});location.href='thank-you.html?track='+(lab?'lab':eve?'evening':'afternoon')}
 catch(x){btn.disabled=false;err.hidden=false}};
 </script>
