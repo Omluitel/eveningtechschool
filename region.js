@@ -2,7 +2,7 @@
 (function () {
   var here = document.documentElement.getAttribute('data-region') || 'au';
   var home = { au: '/', us: '/us/', jp: '/jp/' };
-  var name = { au: 'Australia', us: 'United States', jp: 'Japan' };
+  var name = { au: 'Australia', us: 'the United States', jp: 'Japan' };
   var file = location.pathname.split('/').pop();
   if (file === 'index.html') file = '';
 
@@ -27,7 +27,7 @@
     bar.className = 'region-bar';
     var a = document.createElement('a');
     a.href = home[guess] + file;
-    a.textContent = 'Looks like you are in ' + name[guess] + '. View the ' + name[guess] + ' page';
+    a.textContent = 'Looks like you are in ' + name[guess] + '. View that page';
     var x = document.createElement('button');
     x.type = 'button';
     x.textContent = 'Stay here';
