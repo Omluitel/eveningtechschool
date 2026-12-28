@@ -1,19 +1,10 @@
-/* Evening Tech School: country switcher, "you may want another page" banner, local class times. */
+/* Evening Tech School: "you may want another page" banner, local class times. */
 (function () {
   var here = document.documentElement.getAttribute('data-region') || 'au';
   var home = { au: '/', us: '/us/', jp: '/jp/' };
   var name = { au: 'Australia', us: 'the United States', jp: 'Japan' };
   var file = location.pathname.split('/').pop();
   if (file === 'index.html') file = '';
-
-  var sel = document.getElementById('region');
-  if (sel) {
-    sel.value = here;
-    sel.onchange = function () {
-      try { localStorage.setItem('region', sel.value); } catch (e) {}
-      location.href = home[sel.value] + file + location.search + location.hash;
-    };
-  }
 
   // Suggest (never force) the page that matches the visitor's time zone.
   var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -27,7 +18,7 @@
     bar.className = 'region-bar';
     var a = document.createElement('a');
     a.href = home[guess] + file;
-    a.textContent = 'Looks like you are in ' + name[guess] + '. View that page';
+    a.textContent = 'Looks like you are in ' + name[guess] + '. Switch to that page';
     var x = document.createElement('button');
     x.type = 'button';
     x.textContent = 'Stay here';
