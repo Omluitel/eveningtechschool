@@ -126,7 +126,7 @@ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{course.value=
 $('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button'),err=$('#formError');
 const lab=course.value!=='Live program',eve=slot.value.startsWith('Evening');
 $('#choice').value=lab?'1:1 Home Lab Setup - Morning, 8-11 AM (A$500)':'IT Support Career Ready Program - '+(eve?'Evening, 5-9 PM':'Afternoon, 12-4 PM')+' (live online, A$1,990)';
-const data=new URLSearchParams(new FormData(f)),bot=data.get('_honey');data.delete('_honey');data.set('entry.1352814210',data.get('entry.1352814210')+' [via website, '+document.documentElement.dataset.region.toUpperCase()+' page, price shown: '+$(lab?'#lab .price':'#live .price').textContent+']');btn.disabled=true;err.hidden=true;
+const data=new URLSearchParams(new FormData(f)),bot=data.get('_honey');data.delete('_honey');data.set('entry.1352814210',data.get('entry.1352814210')+' ['+document.documentElement.dataset.region.toUpperCase()+' page, price shown: '+$(lab?'#lab .price':'#live .price').textContent+'] [via website]');btn.disabled=true;err.hidden=true;
 try{if(!bot)await fetch(f.action,{method:'POST',mode:'no-cors',body:data});location.href='thank-you.html?track='+(lab?'lab':eve?'evening':'afternoon')}
 catch(x){btn.disabled=false;err.hidden=false}};
 </script>
